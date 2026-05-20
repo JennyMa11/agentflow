@@ -676,9 +676,18 @@ def _get_workspace(data: dict) -> Workspace:
     return Workspace(ws_path)
 
 
-def main():
-    port = getattr(sys.modules[__name__], 'PORT', 8765)
-    host = getattr(sys.modules[__name__], 'HOST', '0.0.0.0')
+def main(host='0.0.0.0', port=8765):
+    # Use parameters if provided, otherwise check module globals
+    import inspect
+    _frame = inspect.currentframe()
+    _locals = _frame.f_locals if _frame else {}
+    _globals = _frame.f_globals if _frame else {}
+    
+    # Priority: function args > module globals > defaults
+    if host == '0.0.0.0' and 'HOST' in _globals:
+        host = _globals['HOST']
+    if port == 8765 and 'PORT' in _globals:
+        port = _globals['PORT']
 
     # Ensure workspace directory exists
     WORKSPACE_DIR.mkdir(parents=True, exist_ok=True)

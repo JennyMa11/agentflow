@@ -387,7 +387,7 @@ def cmd_run(args: argparse.Namespace) -> None:
     module.HOST = args.host
     module.PORT = args.port
     spec.loader.exec_module(module)
-    module.main()
+    module.main(host=args.host, port=args.port)
 
 
 # ════════════════════════════════════════════════════════════════
