@@ -1,0 +1,66 @@
+site_name: AgentFlow
+site_description: Modular multi-agent collaboration platform
+site_url: https://your-username.github.io/agentflow/
+repo_url: https://github.com/your-username/agentflow
+repo_name: agentflow
+
+theme:
+  name: material
+  palette:
+    - scheme: slate
+      primary: indigo
+      accent: cyan
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+    - scheme: default
+      primary: indigo
+      accent: cyan
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+  features:
+    - content.code.copy
+    - content.code.annotate
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - toc.follow
+
+nav:
+  - Home: index.md
+  - Getting Started:
+    - Installation: getting-started/installation.md
+    - Quick Start: getting-started/quickstart.md
+    - Configuration: getting-started/configuration.md
+  - Concepts:
+    - Agents: concepts/agents.md
+    - Skills: concepts/skills.md
+    - Workflows: concepts/workflows.md
+  - Reference:
+    - CLI Reference: reference/cli.md
+    - API Reference: reference/api.md
+    - Config Reference: reference/config.md
+  - Development:
+    - Contributing: development/contributing.md
+    - Testing: development/testing.md
+
+markdown_extensions:
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - admonition
+  - pymdownx.details
+  - attr_list
+  - md_in_html
+  - tables
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          options:
+            show_source: true

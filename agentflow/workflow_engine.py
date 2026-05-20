@@ -434,10 +434,56 @@ class WorkflowEngine:
         return full_response
 
     def _evaluate_condition(self, condition: str) -> bool:
-        """评估条件表达式（简化版）"""
-        # 支持简单条件: "result.has_issues" 等
-        # 实际实现应该更复杂
-        return True
+        """Evaluate a workflow condition expression.
+
+        Supports:
+          - Simple boolean: "true" / "false"
+          - Step result checks: "result.has_issues", "result.approved"
+          - Keyword checks: "result.contains(LGTM)", "result.contains(通过)"
+          - Negation: "!result.has_issues"
+        """
+        if not condition:
+            return True
+
+        condition = condition.strip()
+        negated = condition.startswith("!")
+        if negated:
+            condition = condition[1:].strip()
+
+        result = True  # default
+
+        # Direct boolean
+        if condition.lower() in ("true", "yes", "1"):
+            result = True
+        elif condition.lower() in ("false", "no", "0"):
+            result = False
+
+        # result.contains(keyword)
+        elif ".contains(" in condition and condition.endswith(")"):
+            var_name = condition.split(".contains(")[0].strip()
+            keyword = condition.split(".contains(")[1].rstrip(")")
+            step_result = self._step_results.get(var_name, "")
+            result = keyword.lower() in str(step_result).lower()
+
+        # result.has_issues / result.approved etc.
+        elif condition.startswith("result."):
+            attr = condition.split(".", 1)[1]
+            # Check if any step result mentions this
+            for key, value in self._step_results.items():
+                val_str = str(value).lower()
+                if attr == "has_issues":
+                    result = any(w in val_str for w in ["issue", "error", "bug", "问题", "错误"])
+                    break
+                elif attr == "approved":
+                    result = any(w in val_str for w in ["lgtm", "approved", "通过", "looks good"])
+                    break
+
+        # Check a specific step result variable
+        elif condition in self._step_results:
+            val = self._step_results[condition]
+            result = bool(val) and val.lower() not in ("false", "no", "0", "")
+
+        return not result if negated else result
 
     def _run_builtin_pattern(self, pattern: str, description: str,
                              lang: str) -> Generator[dict, None, None]:

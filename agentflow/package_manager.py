@@ -25,6 +25,7 @@ Usage:
 """
 
 import json
+import logging
 import os
 import shutil
 import subprocess
@@ -34,6 +35,8 @@ import urllib.request
 import zipfile
 from pathlib import Path
 from typing import Optional
+
+logger = logging.getLogger("agentflow.package_manager")
 
 
 class InstallSource:
@@ -166,7 +169,7 @@ class PackageManager:
         cache_file = self.cache_dir / f"skill_{hash(url) % 10000}.zip"
 
         try:
-            print(f"Downloading from {url}...")
+            logger.info("Downloading from %s...", url)
             urllib.request.urlretrieve(url, str(cache_file))
         except Exception as e:
             return {"success": False, "error": f"Download failed: {e}"}
@@ -218,7 +221,7 @@ class PackageManager:
                 cmd.extend(["--branch", version])
             cmd.extend([git_url, str(clone_dir)])
 
-            print(f"Cloning {git_url}...")
+            logger.info("Cloning %s...", git_url)
             result = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
 
             if result.returncode != 0:
@@ -244,7 +247,7 @@ class PackageManager:
             # npm install
             cmd = ["npm", "install", pkg_spec, "--prefix", tmp_dir]
 
-            print(f"Installing {pkg_spec} from npm...")
+            logger.info("Installing %s from npm...", pkg_spec)
             result = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
 
             if result.returncode != 0:

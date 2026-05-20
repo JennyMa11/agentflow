@@ -3,6 +3,7 @@
 
 import http.server
 import json
+import logging
 import os
 import sys
 import threading
@@ -21,6 +22,8 @@ from agentflow.workspace import Workspace
 from agentflow.agent import AgentRuntime
 from agentflow.session import SessionManager
 from agentflow.pipeline import PipelineEngine
+
+logger = logging.getLogger("agentflow.server")
 from agentflow.skill_manager import SkillManager
 
 WEB_DIR = Path(__file__).parent
@@ -680,7 +683,7 @@ def main():
     # Ensure workspace directory exists
     WORKSPACE_DIR.mkdir(parents=True, exist_ok=True)
 
-    server = http.server.HTTPServer((host, port), AgentFlowHandler)
+    server = http.server.ThreadingHTTPServer((host, port), AgentFlowHandler)
     emit("server_start", {"message": f"🚀 AgentFlow started on http://localhost:{port}"})
     print(f"🤖 AgentFlow — Multi-Agent Coding Platform")
     print(f"   http://localhost:{port}")

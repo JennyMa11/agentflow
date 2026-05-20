@@ -1,0 +1,22 @@
+services:
+  agentflow:
+    build: .
+    container_name: agentflow
+    ports:
+      - "8765:8765"
+    volumes:
+      # Mount project data for persistence
+      - ./agents:/app/agents
+      - ./skills:/app/skills
+      - ./workflows:/app/workflows
+      - ./workspace:/app/workspace
+    environment:
+      # Override agent API keys via env vars
+      - AGENTFLOW_LOG_LEVEL=info
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8765/api/agents')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

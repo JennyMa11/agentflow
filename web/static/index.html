@@ -7,23 +7,37 @@
 <script src="https://cdn.jsdelivr.net/npm/marked@14/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11/build/highlight.min.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11/build/styles/github-dark.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #0d1117; --bg2: #161b22; --bg3: #1c2333; --bg4: #21283b;
-  --accent: #f97316; --accent2: #fb923c; --accent-bg: rgba(249,115,22,.12);
-  --txt: #e6edf3; --txt2: #9ca3af; --txt3: #6b7280; --txt4: #4b5563;
-  --bdr: #30363d; --bdr2: #21262d;
-  --ok: #3fb950; --err: #f85149; --warn: #d29922;
-  --code-bg: #1a1a2e;
-  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-  --mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+  --bg: #08090a;
+  --bg2: #0f1011;
+  --bg3: #191a1b;
+  --bg4: #28282c;
+  --accent: #5e6ad2;
+  --accent2: #7170ff;
+  --accent-bg: rgba(94,106,210,.12);
+  --accent-hover: #828fff;
+  --hover: rgba(255,255,255,0.04);
+  --txt: #f7f8f8;
+  --txt2: #d0d6e0;
+  --txt3: #8a8f98;
+  --txt4: #62666d;
+  --bdr: rgba(255,255,255,0.08);
+  --bdr2: rgba(255,255,255,0.05);
+  --ok: #27a644;
+  --err: #f85149;
+  --warn: #d29922;
+  --code-bg: #0f1011;
+  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 * { margin:0; padding:0; box-sizing:border-box; }
-body { font-family:var(--sans); background:var(--bg); color:var(--txt); height:100vh; overflow:hidden; }
+body { font-family:var(--sans); background:var(--bg); color:var(--txt); height:100vh; overflow:hidden; font-feature-settings:"cv01","ss03"; }
 ::selection { background:var(--accent); color:#fff; }
 ::-webkit-scrollbar { width:6px; }
 ::-webkit-scrollbar-track { background:transparent; }
-::-webkit-scrollbar-thumb { background:var(--bdr); border-radius:3px; }
+::-webkit-scrollbar-thumb { background:rgba(255,255,255,0.08); border-radius:3px; }
 ::-webkit-scrollbar-thumb:hover { background:var(--txt4); }
 
 /* ── Layout ── */
@@ -33,21 +47,21 @@ body { font-family:var(--sans); background:var(--bg); color:var(--txt); height:1
 .sidebar { width:260px; background:var(--bg2); border-right:1px solid var(--bdr); display:flex; flex-direction:column; flex-shrink:0; transition:margin-left .3s; }
 .sidebar.collapsed { margin-left:-260px; }
 .sidebar-header { padding:16px 18px; border-bottom:1px solid var(--bdr); display:flex; align-items:center; gap:10px; }
-.logo { width:32px; height:32px; background:var(--accent); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:700; color:#fff; }
-.logo-text { font-size:16px; font-weight:600; color:var(--txt); }
-.btn-new { margin:12px 14px; padding:10px; background:var(--accent); color:#fff; border:none; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer; font-family:var(--sans); transition:background .2s; }
+.logo { width:32px; height:32px; background:var(--accent); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:590; color:#fff; }
+.logo-text { font-size:16px; font-weight:590; color:var(--txt); }
+.btn-new { margin:12px 14px; padding:10px; background:var(--accent); color:#fff; border:none; border-radius:6px; font-size:13px; font-weight:510; cursor:pointer; font-family:var(--sans); transition:background .2s; }
 .btn-new:hover { background:var(--accent2); }
 .session-list { flex:1; overflow-y:auto; padding:6px 10px; }
 .session-item { padding:10px 12px; border-radius:8px; cursor:pointer; margin-bottom:2px; transition:background .15s; display:flex; align-items:center; gap:8px; }
 .session-item:hover { background:var(--bg3); }
-.session-item.active { background:var(--accent-bg); border-left:3px solid var(--accent); }
+.session-item.active { background:var(--accent-bg); border-left:3px solid var(--accent); border-radius:6px; }
 .session-item .title { font-size:13px; color:var(--txt); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:1; }
 .session-item .time { font-size:11px; color:var(--txt3); flex-shrink:0; }
 .session-item .del-btn { opacity:0; background:none; border:none; color:var(--txt3); cursor:pointer; font-size:14px; padding:2px 4px; border-radius:4px; }
 .session-item:hover .del-btn { opacity:1; }
 .session-item .del-btn:hover { color:var(--err); background:rgba(248,81,73,.1); }
 .sidebar-bottom { padding:12px 14px; border-top:1px solid var(--bdr); display:flex; gap:8px; }
-.sidebar-bottom button { flex:1; padding:8px; background:var(--bg3); border:1px solid var(--bdr); border-radius:6px; color:var(--txt2); font-size:12px; cursor:pointer; font-family:var(--sans); transition:all .2s; }
+.sidebar-bottom button { flex:1; padding:8px; background:rgba(255,255,255,0.02); border:1px solid var(--bdr); border-radius:6px; color:var(--txt2); font-size:12px; cursor:pointer; font-family:var(--sans); transition:all .2s; }
 .sidebar-bottom button:hover { border-color:var(--accent); color:var(--accent); }
 
 /* ── Main Chat ── */
@@ -56,7 +70,7 @@ body { font-family:var(--sans); background:var(--bg); color:var(--txt); height:1
 .toggle-btn { background:none; border:none; color:var(--txt2); cursor:pointer; font-size:18px; padding:4px 8px; border-radius:6px; }
 .toggle-btn:hover { background:var(--bg3); color:var(--txt); }
 .chat-title { font-size:15px; font-weight:500; flex:1; }
-.agent-badge { display:inline-flex; align-items:center; gap:5px; padding:4px 12px; background:var(--accent-bg); border:1px solid rgba(249,115,22,.25); border-radius:20px; font-size:12px; color:var(--accent); }
+.agent-badge { display:inline-flex; align-items:center; gap:5px; padding:4px 12px; background:var(--accent-bg); border:1px solid rgba(94,106,210,.25); border-radius:20px; font-size:12px; color:var(--accent); }
 .right-toggle { background:none; border:none; color:var(--txt3); cursor:pointer; font-size:16px; padding:4px 8px; border-radius:6px; }
 .right-toggle:hover { background:var(--bg3); color:var(--txt); }
 .right-toggle.active { color:var(--accent); }
@@ -66,38 +80,38 @@ body { font-family:var(--sans); background:var(--bg); color:var(--txt); height:1
 .msg { margin-bottom:20px; animation:fadeIn .3s ease; }
 @keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
 .msg-user { display:flex; justify-content:flex-end; }
-.msg-user .bubble { background:var(--bg3); border:1px solid var(--bdr); border-radius:16px 16px 4px 16px; padding:12px 16px; max-width:75%; font-size:14px; line-height:1.6; }
+.msg-user .bubble { background:rgba(255,255,255,0.05); border:1px solid var(--bdr); border-radius:6px; padding:12px 16px; max-width:75%; font-size:14px; line-height:1.6; }
 .msg-agent { display:flex; gap:10px; align-items:flex-start; }
-.msg-agent .avatar { width:32px; height:32px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0; background:var(--bg3); border:1px solid var(--bdr); }
+.msg-agent .avatar { width:32px; height:32px; border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0; background:rgba(255,255,255,0.05); border:1px solid var(--bdr); }
 .msg-agent .content { flex:1; min-width:0; }
-.msg-agent .agent-name { font-size:12px; color:var(--accent); font-weight:600; margin-bottom:4px; }
+.msg-agent .agent-name { font-size:12px; color:var(--accent2); font-weight:510; margin-bottom:4px; }
 .msg-agent .text { font-size:14px; line-height:1.7; color:var(--txt); }
 .msg-agent .text p { margin-bottom:8px; }
 .msg-agent .text pre { background:var(--code-bg); border:1px solid var(--bdr); border-radius:8px; padding:14px; margin:10px 0; overflow-x:auto; position:relative; }
 .msg-agent .text pre code { font-family:var(--mono); font-size:13px; }
-.msg-agent .text code:not(pre code) { background:var(--bg3); padding:2px 6px; border-radius:4px; font-family:var(--mono); font-size:13px; color:var(--accent2); }
+.msg-agent .text code:not(pre code) { background:rgba(255,255,255,0.05); padding:2px 6px; border-radius:4px; font-family:var(--mono); font-size:13px; color:var(--accent2); }
 .msg-agent .text ul, .msg-agent .text ol { padding-left:20px; margin:8px 0; }
 .msg-agent .text li { margin:4px 0; }
 .msg-agent .text blockquote { border-left:3px solid var(--accent); padding-left:12px; color:var(--txt2); margin:8px 0; }
 .msg-agent .text table { border-collapse:collapse; margin:10px 0; width:100%; }
 .msg-agent .text th, .msg-agent .text td { border:1px solid var(--bdr); padding:8px 12px; text-align:left; font-size:13px; }
-.msg-agent .text th { background:var(--bg3); font-weight:600; }
+.msg-agent .text th { background:var(--bg3); font-weight:510; }
 .msg-agent .text h1,.msg-agent .text h2,.msg-agent .text h3 { margin:16px 0 8px; color:var(--txt); }
 .msg-agent .text h1 { font-size:20px; }
 .msg-agent .text h2 { font-size:17px; }
 .msg-agent .text h3 { font-size:15px; }
 
 /* Copy button */
-.copy-btn { position:absolute; top:8px; right:8px; background:var(--bg4); border:1px solid var(--bdr); color:var(--txt3); padding:4px 10px; border-radius:5px; font-size:11px; cursor:pointer; font-family:var(--sans); opacity:0; transition:opacity .2s; }
+.copy-btn { position:absolute; top:8px; right:8px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.05); color:var(--txt3); padding:4px 10px; border-radius:5px; font-size:11px; cursor:pointer; font-family:var(--sans); opacity:0; transition:opacity .2s; }
 pre:hover .copy-btn { opacity:1; }
 .copy-btn:hover { color:var(--txt); border-color:var(--accent); }
 
 /* Tool call card */
-.tool-card { background:var(--bg2); border:1px solid var(--bdr); border-radius:10px; margin:10px 0; overflow:hidden; }
+.tool-card { background:rgba(255,255,255,0.02); border:1px solid var(--bdr); border-radius:8px; margin:10px 0; overflow:hidden; }
 .tool-header { padding:10px 14px; display:flex; align-items:center; gap:8px; cursor:pointer; font-size:13px; transition:background .15s; }
 .tool-header:hover { background:var(--bg3); }
 .tool-header .icon { font-size:14px; }
-.tool-header .name { font-family:var(--mono); font-weight:500; color:var(--accent); flex:1; }
+.tool-header .name { font-family:var(--mono); font-weight:500; color:var(--accent2); flex:1; }
 .tool-header .args-preview { color:var(--txt3); font-family:var(--mono); font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:300px; }
 .tool-header .status { font-size:12px; padding:2px 8px; border-radius:10px; }
 .tool-header .status.running { background:rgba(210,153,34,.15); color:var(--warn); }
@@ -124,23 +138,23 @@ pre:hover .copy-btn { opacity:1; }
 
 /* Welcome */
 .welcome { display:flex; flex-direction:column; align-items:center; justify-content:center; flex:1; color:var(--txt3); gap:16px; }
-.welcome .big-logo { width:64px; height:64px; background:var(--accent); border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:28px; color:#fff; font-weight:700; }
+.welcome .big-logo { width:64px; height:64px; background:var(--accent); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:28px; color:#fff; font-weight:590; }
 .welcome h2 { font-size:20px; color:var(--txt); font-weight:500; }
 .welcome p { font-size:14px; max-width:400px; text-align:center; line-height:1.6; }
 
 /* ── Input ── */
 .input-area { padding:16px 20px; border-top:1px solid var(--bdr); background:var(--bg2); }
 .input-row { display:flex; gap:10px; align-items:flex-end; }
-.input-wrap { flex:1; background:var(--bg); border:1px solid var(--bdr); border-radius:12px; padding:10px 14px; display:flex; flex-direction:column; gap:8px; transition:border-color .2s; }
+.input-wrap { flex:1; background:rgba(255,255,255,0.02); border:1px solid var(--bdr); border-radius:12px; padding:10px 14px; display:flex; flex-direction:column; gap:8px; transition:border-color .2s; }
 .input-wrap:focus-within { border-color:var(--accent); }
 .input-wrap textarea { background:transparent; border:none; color:var(--txt); font-size:14px; font-family:var(--sans); resize:none; outline:none; min-height:24px; max-height:200px; line-height:1.5; }
 .input-wrap textarea::placeholder { color:var(--txt4); }
 .input-bottom { display:flex; align-items:center; gap:8px; }
-.agent-select { background:var(--bg2); border:1px solid var(--bdr); border-radius:6px; color:var(--txt2); font-size:12px; padding:4px 8px; font-family:var(--sans); cursor:pointer; }
+.agent-select { background:rgba(255,255,255,0.04); border:1px solid var(--bdr); border-radius:6px; color:var(--txt2); font-size:12px; padding:4px 8px; font-family:var(--sans); cursor:pointer; }
 .agent-select:focus { border-color:var(--accent); outline:none; }
 .input-hint { font-size:11px; color:var(--txt4); margin-left:auto; }
-.btn-send { width:40px; height:40px; background:var(--accent); border:none; border-radius:10px; color:#fff; font-size:18px; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all .2s; flex-shrink:0; }
-.btn-send:hover { background:var(--accent2); transform:scale(1.05); }
+.btn-send { width:40px; height:40px; background:var(--accent); border:none; border-radius:6px; color:#fff; font-size:18px; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all .2s; flex-shrink:0; }
+.btn-send:hover { background:var(--accent2); transform:scale(1.03); }
 .btn-send:disabled { opacity:.4; cursor:not-allowed; transform:none; }
 
 /* ── Right Panel ── */
@@ -149,20 +163,20 @@ pre:hover .copy-btn { opacity:1; }
 .panel-tabs { display:flex; border-bottom:1px solid var(--bdr); }
 .panel-tab { flex:1; padding:10px; text-align:center; font-size:12px; font-weight:500; color:var(--txt3); cursor:pointer; border-bottom:2px solid transparent; transition:all .2s; }
 .panel-tab:hover { color:var(--txt); }
-.panel-tab.active { color:var(--accent); border-bottom-color:var(--accent); }
+.panel-tab.active { color:var(--accent2); border-bottom-color:var(--accent2); }
 .panel-content { flex:1; overflow-y:auto; padding:14px; }
 .panel-section { display:none; }
 .panel-section.active { display:block; }
 
 /* File tree */
 .file-item { padding:6px 10px; font-size:13px; font-family:var(--mono); color:var(--txt2); cursor:pointer; border-radius:5px; display:flex; align-items:center; gap:6px; transition:background .15s; }
-.file-item:hover { background:var(--bg3); color:var(--txt); }
+.file-item:hover { background:rgba(255,255,255,0.04); color:var(--txt); }
 .file-item .fi-icon { font-size:14px; width:18px; text-align:center; }
 .file-item.dir { color:var(--accent); }
 .file-children { padding-left:18px; }
 
 /* Pipeline */
-.pipeline-card { background:var(--bg); border:1px solid var(--bdr); border-radius:8px; padding:12px; margin-bottom:10px; }
+.pipeline-card { background:rgba(255,255,255,0.02); border:1px solid var(--bdr); border-radius:8px; padding:12px; margin-bottom:10px; }
 .pipeline-card h4 { font-size:13px; color:var(--txt); margin-bottom:8px; }
 .pipeline-card .desc { font-size:12px; color:var(--txt3); margin-bottom:10px; }
 .pipeline-phases { display:flex; flex-direction:column; gap:6px; }
@@ -170,7 +184,7 @@ pre:hover .copy-btn { opacity:1; }
 .phase-item .phase-icon { font-size:14px; }
 .phase-item .phase-name { flex:1; color:var(--txt2); }
 .phase-arrow { text-align:center; color:var(--txt4); font-size:10px; }
-.btn-pipeline { width:100%; padding:8px; background:var(--accent); color:#fff; border:none; border-radius:6px; font-size:12px; font-weight:600; cursor:pointer; margin-top:8px; font-family:var(--sans); }
+.btn-pipeline { width:100%; padding:8px; background:var(--accent); color:#fff; border:none; border-radius:6px; font-size:12px; font-weight:510; cursor:pointer; margin-top:8px; font-family:var(--sans); }
 .btn-pipeline:hover { background:var(--accent2); }
 
 /* Events */
@@ -180,18 +194,18 @@ pre:hover .copy-btn { opacity:1; }
 .event-item .ev-msg { color:var(--txt2); margin-top:2px; }
 
 /* Settings Modal */
-.modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:200; align-items:center; justify-content:center; }
+.modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.85); z-index:200; align-items:center; justify-content:center; }
 .modal-overlay.open { display:flex; }
-.modal { background:var(--bg2); border:1px solid var(--bdr); border-radius:14px; width:560px; max-height:80vh; overflow-y:auto; }
+.modal { background:var(--bg3); border:1px solid var(--bdr); border-radius:12px; width:560px; max-height:80vh; overflow-y:auto; }
 .modal-header { padding:16px 20px; border-bottom:1px solid var(--bdr); display:flex; align-items:center; }
-.modal-header h3 { flex:1; font-size:15px; font-weight:600; }
+.modal-header h3 { flex:1; font-size:15px; font-weight:590; }
 .modal-close { background:none; border:none; color:var(--txt3); font-size:20px; cursor:pointer; padding:4px 8px; border-radius:6px; }
 .modal-close:hover { color:var(--txt); background:var(--bg3); }
 .modal-body { padding:20px; }
-.agent-config { background:var(--bg); border:1px solid var(--bdr); border-radius:10px; padding:14px; margin-bottom:12px; }
+.agent-config { background:rgba(255,255,255,0.02); border:1px solid var(--bdr); border-radius:8px; padding:14px; margin-bottom:12px; }
 .agent-config .agent-hdr { display:flex; align-items:center; gap:8px; margin-bottom:10px; }
 .agent-config .agent-hdr .icon { font-size:18px; }
-.agent-config .agent-hdr .name { font-weight:600; font-size:14px; flex:1; }
+.agent-config .agent-hdr .name { font-weight:590; font-size:14px; flex:1; }
 .agent-config .agent-hdr .toggle { position:relative; width:40px; height:22px; background:var(--bdr); border-radius:11px; cursor:pointer; transition:background .2s; }
 .agent-config .agent-hdr .toggle.on { background:var(--accent); }
 .agent-config .agent-hdr .toggle::after { content:""; position:absolute; top:3px; left:3px; width:16px; height:16px; background:#fff; border-radius:50%; transition:transform .2s; }
@@ -200,11 +214,12 @@ pre:hover .copy-btn { opacity:1; }
 .agent-config .field { display:flex; flex-direction:column; gap:3px; }
 .agent-config .field.full { grid-column:1/-1; }
 .agent-config .field label { font-size:11px; color:var(--txt3); text-transform:uppercase; letter-spacing:.3px; }
-.agent-config .field input { background:var(--bg2); border:1px solid var(--bdr); border-radius:6px; color:var(--txt); padding:7px 10px; font-size:12px; font-family:var(--sans); }
+.agent-config .field input { background:rgba(255,255,255,0.04); border:1px solid var(--bdr); border-radius:6px; color:var(--txt); padding:7px 10px; font-size:12px; font-family:var(--sans); }
 .agent-config .field input:focus { border-color:var(--accent); outline:none; }
-.btn-test { padding:6px 14px; background:var(--bg3); border:1px solid var(--bdr); color:var(--txt2); border-radius:6px; font-size:11px; cursor:pointer; font-family:var(--sans); }
+.btn-test { padding:6px 14px; background:rgba(255,255,255,0.04); border:1px solid var(--bdr); color:var(--txt2); border-radius:6px; font-size:11px; cursor:pointer; font-family:var(--sans); }
 .btn-test:hover { border-color:var(--accent); color:var(--accent); }
-.btn-save-agents { width:100%; padding:10px; background:var(--accent); color:#fff; border:none; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer; margin-top:12px; font-family:var(--sans); }
+.btn-save-agents { width:100%; padding:10px; background:var(--accent); color:#fff; border:none; border-radius:6px; font-size:13px; font-weight:510; cursor:pointer; margin-top:12px; font-family:var(--sans); transition:background .2s; }
+.btn-save-agents:hover { background:var(--accent2); }
 
 /* Responsive */
 @media(max-width:900px) {
@@ -592,6 +607,16 @@ async function loadAgents() {
     agents = {};
     (d.agents || []).forEach(a => agents[a.id] = a);
   } catch {}
+  updateAgentSelect();
+}
+function updateAgentSelect() {
+  const sel = document.getElementById('agentSelect');
+  if (!sel) return;
+  const current = sel.value;
+  sel.innerHTML = Object.values(agents).filter(a => a.enabled !== false).map(a =>
+    `<option value="${a.id}">${a.icon||'🤖'} ${esc(a.name)}</option>`
+  ).join('');
+  if (agents[current]) sel.value = current;
 }
 
 // ── File Tree ──
@@ -714,10 +739,90 @@ async function renderSettings() {
       </div>
       <div style="margin-top:10px;display:flex;gap:8px">
         <button class="btn-test" onclick="testAgent('${a.id}')">🔗 测试连接</button>
+        <button class="btn-test" onclick="deleteAgent('${a.id}')" style="color:var(--err);border-color:rgba(248,81,73,.2)">🗑️ 删除</button>
         <span id="test-${a.id}" style="font-size:12px;line-height:28px"></span>
       </div>
     </div>
-  `).join('') + '<button class="btn-save-agents" onclick="saveAgents()">💾 保存配置</button>';
+  `).join('') + `
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn-save-agents" onclick="saveAgents()" style="flex:1">💾 保存配置</button>
+      <button class="btn-new-agent" onclick="showCreateAgentModal()" style="flex:1;padding:10px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:6px;color:var(--txt2);font-size:13px;font-weight:510;cursor:pointer;font-family:var(--sans);transition:all .2s">➕ 新建Agent</button>
+    </div>`;
+}
+function showCreateAgentModal() {
+  const overlay = document.createElement('div');
+  overlay.className = 'modal-overlay open';
+  overlay.id = 'createAgentModal';
+  overlay.style.zIndex = '300';
+  overlay.innerHTML = `
+    <div class="modal" style="width:480px">
+      <div class="modal-header">
+        <h3>➕ 新建 Agent</h3>
+        <button class="modal-close" onclick="document.getElementById('createAgentModal').remove()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="fields" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div class="field"><label>Agent ID *</label><input id="new-agent-id" placeholder="如: translator" style="background:var(--bg);border:1px solid var(--bdr);border-radius:6px;color:var(--txt);padding:7px 10px;font-size:12px;font-family:var(--sans)"></div>
+          <div class="field"><label>名称 *</label><input id="new-agent-name" placeholder="如: 翻译专家" style="background:var(--bg);border:1px solid var(--bdr);border-radius:6px;color:var(--txt);padding:7px 10px;font-size:12px;font-family:var(--sans)"></div>
+          <div class="field"><label>图标</label><input id="new-agent-icon" placeholder="🤖" value="🤖" style="background:var(--bg);border:1px solid var(--bdr);border-radius:6px;color:var(--txt);padding:7px 10px;font-size:12px;font-family:var(--sans)"></div>
+          <div class="field"><label>角色</label>
+            <select id="new-agent-role" style="background:var(--bg);border:1px solid var(--bdr);border-radius:6px;color:var(--txt);padding:7px 10px;font-size:12px;font-family:var(--sans)">
+              <option value="worker">Worker (执行者)</option>
+              <option value="orchestrator">Orchestrator (编排者)</option>
+            </select>
+          </div>
+          <div class="field full"><label>描述</label><input id="new-agent-desc" placeholder="这个Agent做什么..." style="background:var(--bg);border:1px solid var(--bdr);border-radius:6px;color:var(--txt);padding:7px 10px;font-size:12px;font-family:var(--sans)"></div>
+          <div class="field"><label>模型 *</label><input id="new-agent-model" placeholder="mimo-v2.5-pro" value="mimo-v2.5-pro" style="background:var(--bg);border:1px solid var(--bdr);border-radius:6px;color:var(--txt);padding:7px 10px;font-size:12px;font-family:var(--sans)"></div>
+          <div class="field"><label>Provider</label><input id="new-agent-provider" placeholder="xiaomi" value="xiaomi" style="background:var(--bg);border:1px solid var(--bdr);border-radius:6px;color:var(--txt);padding:7px 10px;font-size:12px;font-family:var(--sans)"></div>
+          <div class="field full"><label>Base URL</label><input id="new-agent-baseurl" placeholder="https://..." value="https://token-plan-sgp.xiaomimimo.com/anthropic" style="background:var(--bg);border:1px solid var(--bdr);border-radius:6px;color:var(--txt);padding:7px 10px;font-size:12px;font-family:var(--sans)"></div>
+          <div class="field full"><label>API Key</label><input type="password" id="new-agent-apikey" placeholder="sk-..." style="background:var(--bg);border:1px solid var(--bdr);border-radius:6px;color:var(--txt);padding:7px 10px;font-size:12px;font-family:var(--sans)"></div>
+          <div class="field full"><label>System Prompt</label><textarea id="new-agent-prompt" rows="3" placeholder="你是一个..." style="background:var(--bg);border:1px solid var(--bdr);border-radius:6px;color:var(--txt);padding:7px 10px;font-size:12px;font-family:var(--sans);resize:vertical;width:100%"></textarea></div>
+        </div>
+        <div id="create-agent-error" style="color:var(--err);font-size:12px;margin-top:8px;display:none"></div>
+        <button onclick="createNewAgent()" style="width:100%;padding:10px;background:var(--accent);color:#fff;border:none;border-radius:6px;font-size:13px;font-weight:510;cursor:pointer;margin-top:12px;font-family:var(--sans);transition:background .2s">✨ 创建 Agent</button>
+      </div>
+    </div>`;
+  document.body.appendChild(overlay);
+}
+async function createNewAgent() {
+  const id = document.getElementById('new-agent-id').value.trim();
+  const name = document.getElementById('new-agent-name').value.trim();
+  const errEl = document.getElementById('create-agent-error');
+  if (!id || !name) {
+    errEl.textContent = '⚠️ Agent ID 和名称为必填项'; errEl.style.display = 'block'; return;
+  }
+  if (agents[id]) {
+    errEl.textContent = '⚠️ Agent ID "' + id + '" 已存在'; errEl.style.display = 'block'; return;
+  }
+  const newAgent = {
+    id, name,
+    icon: document.getElementById('new-agent-icon').value || '🤖',
+    role: document.getElementById('new-agent-role').value,
+    description: document.getElementById('new-agent-desc').value || '',
+    model: document.getElementById('new-agent-model').value || 'mimo-v2.5-pro',
+    provider: document.getElementById('new-agent-provider').value || 'xiaomi',
+    base_url: document.getElementById('new-agent-baseurl').value || '',
+    api_key: document.getElementById('new-agent-apikey').value || '',
+    system_prompt: document.getElementById('new-agent-prompt').value || '',
+    temperature: 0.7, max_tokens: 4096, enabled: true,
+    capabilities: [], skills: []
+  };
+  agents[id] = newAgent;
+  const agentList = Object.values(agents);
+  try {
+    await fetch('/api/agents', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({agents:agentList})});
+    document.getElementById('createAgentModal')?.remove();
+    renderSettings();
+  } catch(e) { errEl.textContent = '❌ 保存失败: '+e.message; errEl.style.display = 'block'; }
+}
+async function deleteAgent(id) {
+  if (!confirm('确定删除Agent "' + id + '"？此操作不可撤销。')) return;
+  delete agents[id];
+  const agentList = Object.values(agents);
+  try {
+    await fetch('/api/agents', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({agents:agentList})});
+    renderSettings();
+  } catch(e) { alert('删除失败: '+e.message); }
 }
 async function testAgent(id) {
   const a = agents[id];

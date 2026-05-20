@@ -1,0 +1,43 @@
+# Research and Implement workflow
+# Pattern: Brain researches -> Coder implements -> Tester verifies
+
+name: Research & Implement
+description: Research a topic, implement findings, verify the result
+
+agents: [brain, researcher, coder, tester]
+
+steps:
+  - id: research
+    agent: researcher
+    action: execute
+    description: Research the topic and gather information
+    output: research_result
+
+  - id: plan
+    agent: brain
+    action: decompose
+    description: Create implementation plan based on research
+    input: research_result
+    output: implementation_plan
+
+  - id: implement
+    agent: coder
+    action: execute
+    description: Implement the solution
+    input: implementation_plan
+    output: code
+
+  - id: test
+    agent: tester
+    action: execute
+    description: Write and run tests
+    input: code
+    output: test_result
+
+  - id: fix
+    agent: coder
+    action: fix
+    description: Fix issues found by tester
+    input: test_result
+    condition: "test_result.has_issues"
+    goto: test

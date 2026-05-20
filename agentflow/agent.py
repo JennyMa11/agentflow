@@ -1,14 +1,18 @@
 """Agent runtime — call LLM APIs and handle tool loops."""
 
 import json
+import logging
 import time
 import urllib.request
 import urllib.error
+from pathlib import Path
 from typing import Any, Generator, Optional
 
 from agentflow.models import AgentConfig, Message, ToolCall
 from agentflow.workspace import Workspace
 from agentflow.skill_loader import load_skill_tools, get_skill_loader
+
+logger = logging.getLogger("agentflow.agent")
 
 
 # Built-in tool definitions for the OpenAI function-calling format
@@ -136,21 +140,80 @@ def execute_tool(name: str, arguments: dict, workspace: Workspace,
 
 
 def _execute_skill_tool(name: str, arguments: dict, workspace: Workspace) -> str:
-    """Execute a skill-provided tool.
-    
-    This is a placeholder implementation. In production, each skill tool
-    would have its own implementation that performs the actual analysis.
+    """Execute a skill-provided tool by finding and running its script.
+
+    Searches loaded skill tools for a matching name, then executes the
+    associated Python script in a subprocess.
     """
-    # For now, return a structured result indicating the tool was called
-    # In production, this would dispatch to actual skill implementations
-    result = {
-        "tool": name,
-        "status": "executed",
-        "arguments": arguments,
-        "message": f"Skill tool '{name}' executed successfully. "
-                   f"In production, this would perform actual analysis on: {arguments}"
-    }
-    return json.dumps(result, indent=2)
+    import importlib.util
+    import subprocess
+
+    # Try to find the skill tool script via skill_loader
+    try:
+        from agentflow.skill_loader import get_skill_loader
+        loader = get_skill_loader()
+        # Search all skills for a tool with this name
+        config = loader._load_skills_config()
+        for skill in config.get("skills", []):
+            for tool_def in skill.get("tools", []):
+                if tool_def.get("name") == name:
+                    script_path = tool_def.get("script", "")
+                    if script_path:
+                        # Resolve relative to the skill directory
+                        skill_path = Path(skill.get("path", ""))
+                        full_script = skill_path / script_path
+                        if full_script.exists():
+                            return _run_skill_script(full_script, arguments, workspace)
+    except Exception as e:
+        logger.debug("Skill loader lookup failed: %s", e)
+
+    # Fallback: try to find in global skills directory
+    skills_dir = Path(__file__).parent.parent / "skills"
+    for skill_dir in skills_dir.iterdir():
+        if not skill_dir.is_dir():
+            continue
+        skill_json = skill_dir / "skill.json"
+        if not skill_json.exists():
+            continue
+        try:
+            data = json.loads(skill_json.read_text(encoding="utf-8"))
+            for tool_def in data.get("tools", []):
+                if tool_def.get("name") == name:
+                    script_path = tool_def.get("script", "")
+                    if script_path:
+                        full_script = skill_dir / script_path
+                        if full_script.exists():
+                            return _run_skill_script(full_script, arguments, workspace)
+        except (json.JSONDecodeError, KeyError):
+            continue
+
+    return json.dumps({"error": f"Skill tool '{name}' not found"})
+
+
+def _run_skill_script(script_path: Path, arguments: dict, workspace: Workspace) -> str:
+    """Run a skill tool script as a subprocess."""
+    import subprocess
+
+    try:
+        result = subprocess.run(
+            ["python3", str(script_path)],
+            input=json.dumps(arguments),
+            capture_output=True,
+            text=True,
+            timeout=60,
+            cwd=str(workspace.root_path),
+        )
+        if result.returncode == 0:
+            return result.stdout.strip() or json.dumps({"status": "ok"})
+        else:
+            return json.dumps({
+                "error": f"Script exited with code {result.returncode}",
+                "stderr": result.stderr.strip(),
+            })
+    except subprocess.TimeoutExpired:
+        return json.dumps({"error": f"Script timed out after 60s"})
+    except Exception as e:
+        return json.dumps({"error": f"Failed to run script: {e}"})
 
 
 class AgentRuntime:

@@ -9,6 +9,7 @@ dist/
 build/
 eggs/
 *.egg
+*.whl
 
 # Virtual Environment
 .venv/
@@ -31,7 +32,16 @@ workspace/
 packages/cache/
 *.log
 
-# Test
+# Test / Coverage
 .pytest_cache/
 .coverage
 htmlcov/
+.mypy_cache/
+
+# AgentFlow runtime
+~/.agentflow/
+
+# Env files
+.env
+.env.local
+.env.*.local

@@ -1,0 +1,34 @@
+# AgentFlow Configuration
+# Place this file in your project root (./agentflow.yaml)
+# Or in ~/.agentflow/config.yaml for user-level defaults.
+#
+# Environment variables override all config files:
+#   AGENTFLOW_HOST, AGENTFLOW_PORT, AGENTFLOW_LOG_LEVEL,
+#   AGENTFLOW_DEFAULT_PROVIDER, AGENTFLOW_DEFAULT_MODEL, etc.
+
+# ── Directories ──
+agents_dir: ./agents
+skills_dir: ./skills
+workflows_dir: ./workflows
+workspace_dir: ./workspace
+cache_dir: ./packages/cache
+
+# ── Default model settings ──
+default_provider: openai
+default_model: gpt-4
+default_temperature: 0.7
+default_max_tokens: 4096
+
+# ── Web server ──
+server:
+  host: 0.0.0.0
+  port: 8765
+
+# ── Logging ──
+logging:
+  level: INFO
+
+# ── API Keys (optional — prefer env vars for security) ──
+# api_keys:
+#   openai: sk-...
+#   xiaomi: your-key
