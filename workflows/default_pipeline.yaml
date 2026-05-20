@@ -1,0 +1,69 @@
+# 默认流水线工作流
+# Brain → Coder → Tester → Reviewer
+
+name: 默认流水线
+description: Brain分解任务 → Coder实现 → Tester测试 → Reviewer审查
+version: 1.0.0
+pattern: pipeline
+
+agents:
+  - brain
+  - coder
+  - tester
+  - reviewer
+
+steps:
+  - id: plan
+    agent: brain
+    action: decompose
+    description: "将需求分解为具体任务"
+    output: tasks
+
+  - id: implement
+    agent: coder
+    action: execute
+    description: "实现代码"
+    input: tasks
+    output: code
+
+  - id: test
+    agent: tester
+    action: execute
+    description: "编写并运行测试"
+    input: code
+    output: test_result
+
+  - id: review
+    agent: reviewer
+    action: execute
+    description: "代码审查"
+    input:
+      - code
+      - test_result
+    output: review_result
+
+  - id: fix
+    agent: coder
+    action: fix
+    description: "根据审查意见修复"
+    input: review_result
+    condition: "review_result.has_issues"
+    goto: test
+
+data_flow:
+  tasks:
+    type: json_array
+    from: plan
+    to: [implement]
+  code:
+    type: code
+    from: implement
+    to: [test, review]
+  test_result:
+    type: report
+    from: test
+    to: [review]
+  review_result:
+    type: report
+    from: review
+    to: [fix]

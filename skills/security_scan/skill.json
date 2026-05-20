@@ -1,0 +1,22 @@
+{
+  "id": "security_scan",
+  "name": "安全扫描",
+  "description": "OWASP Top 10 检查、依赖漏洞扫描",
+  "category": "security",
+  "icon": "🛡️",
+  "version": "1.0.0",
+  "author": "AgentFlow",
+  "agents": ["reviewer"],
+  "tools": [
+    {
+      "name": "scan_owasp_top10",
+      "description": "扫描OWASP Top 10漏洞：注入、破损认证、敏感数据暴露",
+      "script": "scan_owasp_top10.py"
+    },
+    {
+      "name": "audit_dependencies",
+      "description": "审计项目依赖：已知漏洞、CVE数据库",
+      "script": "audit_dependencies.py"
+    }
+  ]
+}

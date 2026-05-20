@@ -1,0 +1,230 @@
+{
+  "skills": [
+    {
+      "id": "code_review",
+      "name": "代码审查",
+      "description": "自动代码质量检查、安全漏洞扫描、最佳实践验证",
+      "category": "quality",
+      "icon": "🔍",
+      "agents": [
+        "reviewer"
+      ],
+      "enabled": true,
+      "source": "builtin",
+      "tools": [
+        {
+          "name": "analyze_code_quality",
+          "description": "分析代码质量：复杂度、重复、风格违规"
+        },
+        {
+          "name": "check_security",
+          "description": "扫描安全漏洞：SQL注入、XSS、硬编码密钥"
+        },
+        {
+          "name": "validate_best_practices",
+          "description": "验证最佳实践：命名、错误处理、文档"
+        }
+      ]
+    },
+    {
+      "id": "tdd",
+      "name": "测试驱动开发",
+      "description": "先写测试再实现，确保代码覆盖率",
+      "category": "workflow",
+      "icon": "🧪",
+      "agents": [
+        "tester",
+        "coder"
+      ],
+      "enabled": true,
+      "source": "builtin",
+      "tools": [
+        {
+          "name": "write_unit_tests",
+          "description": "生成单元测试：覆盖正常路径、边界情况、错误场景"
+        },
+        {
+          "name": "run_tests",
+          "description": "执行测试套件：通过/失败数、覆盖率、失败详情"
+        },
+        {
+          "name": "check_coverage",
+          "description": "分析测试覆盖率：行覆盖、分支覆盖、未覆盖行"
+        }
+      ]
+    },
+    {
+      "id": "refactor",
+      "name": "代码重构",
+      "description": "识别代码异味，自动重构优化",
+      "category": "quality",
+      "icon": "♻️",
+      "agents": [
+        "coder",
+        "reviewer"
+      ],
+      "enabled": true,
+      "source": "builtin",
+      "tools": [
+        {
+          "name": "identify_code_smells",
+          "description": "识别代码异味：长方法、上帝类、特性依恋、死代码"
+        },
+        {
+          "name": "suggest_refactoring",
+          "description": "建议重构技术：提取方法、内联、移动方法"
+        }
+      ]
+    },
+    {
+      "id": "api_design",
+      "name": "API设计",
+      "description": "RESTful/GraphQL API 设计与文档生成",
+      "category": "design",
+      "icon": "📐",
+      "agents": [
+        "brain",
+        "coder"
+      ],
+      "enabled": true,
+      "source": "builtin",
+      "tools": [
+        {
+          "name": "design_rest_api",
+          "description": "设计RESTful API端点：路由、方法、请求/响应模式"
+        },
+        {
+          "name": "generate_openapi_spec",
+          "description": "生成OpenAPI/Swagger规范"
+        }
+      ]
+    },
+    {
+      "id": "security_scan",
+      "name": "安全扫描",
+      "description": "OWASP Top 10 检查、依赖漏洞扫描",
+      "category": "security",
+      "icon": "🛡️",
+      "agents": [
+        "reviewer"
+      ],
+      "enabled": true,
+      "source": "builtin",
+      "tools": [
+        {
+          "name": "scan_owasp_top10",
+          "description": "扫描OWASP Top 10漏洞：注入、破损认证、敏感数据暴露"
+        },
+        {
+          "name": "audit_dependencies",
+          "description": "审计项目依赖：已知漏洞、CVE数据库"
+        }
+      ]
+    },
+    {
+      "id": "tech_debate",
+      "name": "技术辩论",
+      "description": "多角度分析技术方案，输出对比报告",
+      "category": "analysis",
+      "icon": "⚔️",
+      "agents": [
+        "debater",
+        "brain"
+      ],
+      "enabled": true,
+      "source": "builtin",
+      "tools": [
+        {
+          "name": "analyze_from_perspective",
+          "description": "从特定角度分析：性能、安全、可维护性、可扩展性"
+        },
+        {
+          "name": "compare_approaches",
+          "description": "比较多种方法：优缺点、权衡、建议"
+        }
+      ]
+    },
+    {
+      "id": "doc_gen",
+      "name": "文档生成",
+      "description": "自动生成 README、API文档、架构说明",
+      "category": "documentation",
+      "icon": "📝",
+      "agents": [
+        "researcher",
+        "coder"
+      ],
+      "enabled": true,
+      "source": "builtin",
+      "tools": [
+        {
+          "name": "generate_readme",
+          "description": "生成README.md：项目描述、安装、使用、API参考"
+        },
+        {
+          "name": "generate_api_docs",
+          "description": "从代码注释和类型提示生成API文档"
+        }
+      ]
+    },
+    {
+      "id": "perf_analysis",
+      "name": "性能分析",
+      "description": "代码性能瓶颈识别、优化建议",
+      "category": "quality",
+      "icon": "⚡",
+      "agents": [
+        "reviewer",
+        "coder"
+      ],
+      "enabled": true,
+      "source": "builtin",
+      "tools": [
+        {
+          "name": "profile_code",
+          "description": "分析代码执行：每个函数耗时、内存分配、I/O操作"
+        },
+        {
+          "name": "identify_bottlenecks",
+          "description": "识别性能瓶颈：O(n²)循环、N+1查询、过度I/O"
+        },
+        {
+          "name": "suggest_optimization",
+          "description": "建议性能优化：缓存、懒加载、索引、算法改进"
+        }
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "id": "quality",
+      "name": "质量保障",
+      "icon": "✅"
+    },
+    {
+      "id": "workflow",
+      "name": "工作流",
+      "icon": "🔄"
+    },
+    {
+      "id": "design",
+      "name": "设计",
+      "icon": "📐"
+    },
+    {
+      "id": "security",
+      "name": "安全",
+      "icon": "🛡️"
+    },
+    {
+      "id": "analysis",
+      "name": "分析",
+      "icon": "📊"
+    },
+    {
+      "id": "documentation",
+      "name": "文档",
+      "icon": "📝"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "patterns": [
+    {
+      "id": "pipeline",
+      "name": "流水线 Pipeline",
+      "icon": "➡️",
+      "description": "经典 Brain→Coder→Tester 流水线，顺序执行",
+      "phases": [
+        {"name": "Brain 规划", "agent": "brain", "type": "sequential"},
+        {"name": "Coder 实现", "agent": "coder", "type": "sequential"},
+        {"name": "Tester 验证", "agent": "tester", "type": "sequential"}
+      ],
+      "best_for": "标准开发任务，需求明确",
+      "complexity": "low"
+    },
+    {
+      "id": "hierarchical",
+      "name": "层级分解 Hierarchical",
+      "icon": "🏗️",
+      "description": "Manager 分解任务 → Workers 并行执行 → 聚合结果",
+      "phases": [
+        {"name": "分解任务", "agent": "brain", "type": "sequential"},
+        {"name": "并行执行", "agent": ["coder", "tester"], "type": "parallel"},
+        {"name": "代码审查", "agent": "reviewer", "type": "sequential"},
+        {"name": "聚合报告", "agent": "brain", "type": "sequential"}
+      ],
+      "best_for": "复杂项目，可并行的子任务",
+      "complexity": "medium"
+    },
+    {
+      "id": "debate",
+      "name": "辩论决策 Debate",
+      "icon": "⚔️",
+      "description": "多Agent从不同角度辩论，最终由Brain决策",
+      "phases": [
+        {"name": "方案提出", "agent": "brain", "type": "sequential"},
+        {"name": "技术分析", "agent": "coder", "type": "sequential"},
+        {"name": "风险评估", "agent": "reviewer", "type": "sequential"},
+        {"name": "多角度辩论", "agent": "debater", "type": "sequential"},
+        {"name": "最终决策", "agent": "brain", "type": "sequential"}
+      ],
+      "best_for": "架构决策、技术选型、方案对比",
+      "complexity": "high"
+    },
+    {
+      "id": "reflection",
+      "name": "反思改进 Reflection",
+      "icon": "🔄",
+      "description": "编码→审查→修复 循环迭代，持续改进",
+      "phases": [
+        {"name": "初始实现", "agent": "coder", "type": "sequential"},
+        {"name": "代码审查", "agent": "reviewer", "type": "sequential"},
+        {"name": "修复问题", "agent": "coder", "type": "sequential"},
+        {"name": "测试验证", "agent": "tester", "type": "sequential"}
+      ],
+      "loops": true,
+      "max_iterations": 3,
+      "best_for": "高质量代码要求，安全敏感项目",
+      "complexity": "medium"
+    },
+    {
+      "id": "research_first",
+      "name": "调研先行 Research-First",
+      "icon": "📚",
+      "description": "先调研技术方案，再编码实现",
+      "phases": [
+        {"name": "技术调研", "agent": "researcher", "type": "sequential"},
+        {"name": "方案辩论", "agent": "debater", "type": "sequential"},
+        {"name": "架构设计", "agent": "brain", "type": "sequential"},
+        {"name": "编码实现", "agent": "coder", "type": "sequential"},
+        {"name": "测试验证", "agent": "tester", "type": "sequential"}
+      ],
+      "best_for": "新技术探索、不熟悉的技术栈",
+      "complexity": "high"
+    },
+    {
+      "id": "guardrail",
+      "name": "安全护栏 GuardRail",
+      "icon": "🛡️",
+      "description": "在关键节点添加安全审查和人工确认",
+      "phases": [
+        {"name": "需求分析", "agent": "brain", "type": "sequential"},
+        {"name": "代码实现", "agent": "coder", "type": "sequential"},
+        {"name": "安全审查", "agent": "reviewer", "type": "sequential", "checkpoint": true},
+        {"name": "人工确认", "agent": "human", "type": "human_in_loop"},
+        {"name": "测试验证", "agent": "tester", "type": "sequential"}
+      ],
+      "best_for": "生产环境部署、安全敏感操作",
+      "complexity": "medium"
+    }
+  ],
+  "active_pattern": "pipeline"
+}

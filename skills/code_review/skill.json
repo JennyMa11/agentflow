@@ -1,0 +1,27 @@
+{
+  "id": "code_review",
+  "name": "代码审查",
+  "description": "自动代码质量检查、安全漏洞扫描、最佳实践验证",
+  "category": "quality",
+  "icon": "🔍",
+  "version": "1.0.0",
+  "author": "AgentFlow",
+  "agents": ["reviewer"],
+  "tools": [
+    {
+      "name": "analyze_code_quality",
+      "description": "分析代码质量：复杂度、重复、风格违规",
+      "script": "analyze_code_quality.py"
+    },
+    {
+      "name": "check_security",
+      "description": "扫描安全漏洞：SQL注入、XSS、硬编码密钥",
+      "script": "check_security.py"
+    },
+    {
+      "name": "validate_best_practices",
+      "description": "验证最佳实践：命名、错误处理、文档",
+      "script": "validate_best_practices.py"
+    }
+  ]
+}
