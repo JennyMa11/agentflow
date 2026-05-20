@@ -50,5 +50,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Workspace abstraction for file operations and shell commands
 - OpenAI-compatible API integration
 
-[unreleased]: https://github.com/your-username/agentflow/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/your-username/agentflow/releases/tag/v0.1.0
+[unreleased]: https://github.com/JennyMa11/agentflow/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/JennyMa11/agentflow/releases/tag/v0.1.0

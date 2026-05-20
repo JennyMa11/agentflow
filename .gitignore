@@ -38,6 +38,9 @@ packages/cache/
 htmlcov/
 .mypy_cache/
 
+# MkDocs build output
+site/
+
 # AgentFlow runtime
 ~/.agentflow/
 

@@ -37,11 +37,11 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/your-username/agentflow"
-Documentation = "https://github.com/your-username/agentflow#readme"
-Repository = "https://github.com/your-username/agentflow"
-Issues = "https://github.com/your-username/agentflow/issues"
-Changelog = "https://github.com/your-username/agentflow/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/JennyMa11/agentflow"
+Documentation = "https://github.com/JennyMa11/agentflow#readme"
+Repository = "https://github.com/JennyMa11/agentflow"
+Issues = "https://github.com/JennyMa11/agentflow/issues"
+Changelog = "https://github.com/JennyMa11/agentflow/blob/main/CHANGELOG.md"
 
 [project.scripts]
 agentflow = "agentflow.cli:main"

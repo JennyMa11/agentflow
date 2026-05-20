@@ -6,7 +6,7 @@
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![CI](https://github.com/your-username/agentflow/actions/workflows/ci.yml/badge.svg)](https://github.com/your-username/agentflow/actions/workflows/ci.yml)
+[![CI](https://github.com/JennyMa11/agentflow/actions/workflows/ci.yml/badge.svg)](https://github.com/JennyMa11/agentflow/actions/workflows/ci.yml)
 
 ---
 
@@ -32,7 +32,7 @@
 ### Option 1: pip install
 
 ```bash
-git clone https://github.com/your-username/agentflow.git
+git clone https://github.com/JennyMa11/agentflow.git
 cd agentflow
 pip install -e .
 ```
@@ -40,7 +40,7 @@ pip install -e .
 ### Option 2: Docker
 
 ```bash
-git clone https://github.com/your-username/agentflow.git
+git clone https://github.com/JennyMa11/agentflow.git
 cd agentflow
 docker compose up
 ```

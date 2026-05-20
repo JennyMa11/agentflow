@@ -194,7 +194,7 @@ test: cover PackageManager edge cases
 
 ## Questions?
 
-- Open a [Discussion](https://github.com/your-username/agentflow/discussions) for general questions
-- Open an [Issue](https://github.com/your-username/agentflow/issues) for bugs/features
+- Open a [Discussion](https://github.com/JennyMa11/agentflow/discussions) for general questions
+- Open an [Issue](https://github.com/JennyMa11/agentflow/issues) for bugs/features
 
 Thank you for contributing! 🎉

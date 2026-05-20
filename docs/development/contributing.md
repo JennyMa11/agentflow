@@ -1,11 +1,11 @@
 # Contributing
 
-See [CONTRIBUTING.md](https://github.com/your-username/agentflow/blob/main/CONTRIBUTING.md) for full guidelines.
+See [CONTRIBUTING.md](https://github.com/JennyMa11/agentflow/blob/main/CONTRIBUTING.md) for full guidelines.
 
 ## Quick setup
 
 ```bash
-git clone https://github.com/your-username/agentflow.git
+git clone https://github.com/JennyMa11/agentflow.git
 cd agentflow
 pip install -e ".[dev]"
 pre-commit install

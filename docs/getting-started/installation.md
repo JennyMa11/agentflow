@@ -3,7 +3,7 @@
 ## From source
 
 ```bash
-git clone https://github.com/your-username/agentflow.git
+git clone https://github.com/JennyMa11/agentflow.git
 cd agentflow
 pip install -e .
 ```
@@ -17,7 +17,7 @@ pip install -e ".[dev]"
 ## With Docker
 
 ```bash
-git clone https://github.com/your-username/agentflow.git
+git clone https://github.com/JennyMa11/agentflow.git
 cd agentflow
 docker compose up
 ```

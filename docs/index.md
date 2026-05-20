@@ -40,6 +40,6 @@ User Request
 
 ## Links
 
-- [GitHub](https://github.com/your-username/agentflow)
+- [GitHub](https://github.com/JennyMa11/agentflow)
 - [Getting Started](getting-started/installation.md)
 - [Contributing](development/contributing.md)

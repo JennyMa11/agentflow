@@ -1,7 +1,7 @@
 site_name: AgentFlow
 site_description: Modular multi-agent collaboration platform
-site_url: https://your-username.github.io/agentflow/
-repo_url: https://github.com/your-username/agentflow
+site_url: https://jennyma11.github.io/agentflow/
+repo_url: https://github.com/JennyMa11/agentflow
 repo_name: agentflow
 
 theme:
